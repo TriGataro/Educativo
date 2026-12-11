@@ -1,0 +1,9 @@
+# Archivos y carpetas ocultos (empiezan con punto)
+.*
+.*/
+
+# Carpeta de agentes
+.agents/
+
+# Mantener este archivo en el repositorio
+!.gitignore

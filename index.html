@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprendo Letras y Números</title>
+
+  <!-- Metadatos generales -->
+  <meta name="description" content="Sitio didáctico para niños de 3 a 5 años: aprende el abecedario y las sílabas y los números del 1 al 100 en español con sonidos, dibujos, juegos y práctica de escritura.">
+  <meta name="keywords" content="niños, preescolar, abecedario, letras, números, español, aprender a contar, sílabas, aprender a leer, aprender a escribir, educación infantil, juegos educativos">
+  <meta name="author" content="Trigataro">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="Aprendo Letras y Números">
+  <meta name="apple-mobile-web-app-title" content="Aprendo">
+
+  <!-- Open Graph (vista previa al compartir en redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_419">
+  <meta property="og:site_name" content="Aprendo Letras y Números">
+  <meta property="og:title" content="Aprendo Letras y Números">
+  <meta property="og:description" content="Aprende el abecedario, las sílabas, los números y a escribirlos en español jugando. Ideal para niños de 3 a 5 años.">
+  <meta property="og:image" content="https://trigataro.github.io/PersonalProyects/img/logo.png">
+  <meta property="og:image:alt" content="Logo de Trigataro">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Aprendo Letras y Números">
+  <meta name="twitter:description" content="Aprende el abecedario, las sílabas, los números y a escribirlos en español jugando. Ideal para niños de 3 a 5 años.">
+  <meta name="twitter:image" content="https://trigataro.github.io/PersonalProyects/img/logo.png">
+
+  <!-- Iconos -->
+  <link rel="icon" type="image/png" href="https://trigataro.github.io/PersonalProyects/img/logo.png">
+  <link rel="apple-touch-icon" href="https://trigataro.github.io/PersonalProyects/img/logo.png">
+
+  <!-- Tipografía redondeada y amigable -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
+
+  <!-- Estilos y lógica del sitio -->
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="encabezado barra">
+    <div class="marca">
+      <img class="marca__logo" src="https://trigataro.github.io/PersonalProyects/img/logo.png" alt="Logo de Trigataro" width="64" height="64">
+      <h1 class="marca__titulo">Aprendo Letras y Números</h1>
+    </div>
+
+    <div class="fila">
+      <label class="visualmente-oculto" for="selector-tema">Tema de colores</label>
+      <select id="selector-tema" class="campo" title="Tema de colores">
+        <option value="claro">☀️ Claro</option>
+        <option value="oscuro">🌙 Oscuro</option>
+        <option value="pastel">🌸 Pastel</option>
+        <option value="contraste">👓 Alto contraste</option>
+      </select>
+
+      <label class="visualmente-oculto" for="selector-voz">Voz</label>
+      <select id="selector-voz" class="campo campo--voz" title="Voz que lee en voz alta">
+        <option value="auto">🗣️ Voz automática</option>
+      </select>
+
+      <button id="boton-sonido" class="boton boton--suave boton--icono" type="button" aria-pressed="true" aria-label="Desactivar sonido" title="Sonido">🔊</button>
+
+      <button id="boton-compartir" class="boton boton--secundario" type="button" aria-label="Compartir esta página">
+        <span aria-hidden="true">📤</span>
+        <span class="boton__texto">Compartir</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== NAVEGACIÓN ===================== -->
+  <nav class="pestanas fila" role="tablist" aria-label="Secciones">
+    <button class="boton boton--suave pestana" type="button" role="tab" id="pestana-letras" data-seccion="letras" aria-controls="seccion-letras" aria-selected="true">🔤 Letras</button>
+    <button class="boton boton--suave pestana" type="button" role="tab" id="pestana-numeros" data-seccion="numeros" aria-controls="seccion-numeros" aria-selected="false">🔢 Números</button>
+    <button class="boton boton--suave pestana" type="button" role="tab" id="pestana-silabas" data-seccion="silabas" aria-controls="seccion-silabas" aria-selected="false">🧩 Sílabas</button>
+    <button class="boton boton--suave pestana" type="button" role="tab" id="pestana-escribir" data-seccion="escribir" aria-controls="seccion-escribir" aria-selected="false">✏️ Escribir</button>
+    <button class="boton boton--suave pestana" type="button" role="tab" id="pestana-juego" data-seccion="juego" aria-controls="seccion-juego" aria-selected="false">🎮 Jugar</button>
+  </nav>
+
+  <main id="contenido" class="principal">
+    <noscript>
+      <p class="aviso-noscript">Para usar este sitio necesitas activar JavaScript en tu navegador.</p>
+    </noscript>
+
+    <!-- ===================== LETRAS ===================== -->
+    <section id="seccion-letras" class="seccion" role="tabpanel" aria-labelledby="pestana-letras">
+      <h2 class="seccion__titulo">El abecedario</h2>
+      <p class="seccion__ayuda">Toca una letra para escucharla.</p>
+
+      <article class="tarjeta detalle">
+        <button id="letra-anterior" class="boton boton--suave boton--flecha" type="button" aria-label="Letra anterior">⬅️</button>
+        <button id="letra-repetir" class="detalle__contenido" type="button" title="Toca para escuchar otra vez">
+          <span class="detalle__grande">
+            <span id="letra-mayuscula">A</span><span id="letra-minuscula" class="detalle__minuscula">a</span>
+          </span>
+          <span id="letra-emoji" class="detalle__emoji" aria-hidden="true">🐝</span>
+          <span id="letra-palabra" class="detalle__palabra">Abeja</span>
+        </button>
+        <button id="letra-siguiente" class="boton boton--suave boton--flecha" type="button" aria-label="Letra siguiente">➡️</button>
+      </article>
+
+      <div id="rejilla-letras" class="rejilla" role="group" aria-label="Letras del abecedario"></div>
+    </section>
+
+    <!-- ===================== NÚMEROS ===================== -->
+    <section id="seccion-numeros" class="seccion" role="tabpanel" aria-labelledby="pestana-numeros" hidden>
+      <h2 class="seccion__titulo">Los números</h2>
+      <p class="seccion__ayuda">Elige hasta qué número contar, toca un número y luego cuenta los dibujos.</p>
+
+      <div class="tarjeta tarjeta--compacta limite fila" role="group" aria-labelledby="limite-titulo">
+        <label id="limite-titulo" class="limite__etiqueta" for="limite-numeros">🔢 Contar hasta:</label>
+        <input id="limite-numeros" class="campo limite__campo" type="number" min="1" max="100" step="1" value="10" inputmode="numeric" aria-describedby="limite-ayuda">
+        <div class="fila">
+          <button class="boton boton--suave boton--alternable limite__rapido" type="button" data-limite="10" aria-pressed="true">10</button>
+          <button class="boton boton--suave boton--alternable limite__rapido" type="button" data-limite="20" aria-pressed="false">20</button>
+          <button class="boton boton--suave boton--alternable limite__rapido" type="button" data-limite="50" aria-pressed="false">50</button>
+          <button class="boton boton--suave boton--alternable limite__rapido" type="button" data-limite="100" aria-pressed="false">100</button>
+        </div>
+        <p id="limite-ayuda" class="nota">Puedes elegir de 1 a 100.</p>
+      </div>
+
+      <article class="tarjeta detalle">
+        <button id="numero-anterior" class="boton boton--suave boton--flecha" type="button" aria-label="Número anterior">⬅️</button>
+        <button id="numero-repetir" class="detalle__contenido" type="button" title="Toca para escuchar otra vez">
+          <span id="numero-grande" class="detalle__grande">1</span>
+          <span id="numero-nombre" class="detalle__palabra">uno</span>
+          <span id="numero-contador" class="contador" aria-hidden="true"></span>
+        </button>
+        <button id="numero-siguiente" class="boton boton--suave boton--flecha" type="button" aria-label="Número siguiente">➡️</button>
+      </article>
+
+      <div class="fila espacio-abajo">
+        <button id="boton-contar" class="boton boton--grande" type="button">🖐️ ¡Vamos a contar!</button>
+      </div>
+
+      <div id="rejilla-numeros" class="rejilla" role="group" aria-label="Números del 1 al 10"></div>
+    </section>
+
+    <!-- ===================== SÍLABAS ===================== -->
+    <section id="seccion-silabas" class="seccion" role="tabpanel" aria-labelledby="pestana-silabas" hidden>
+      <h2 class="seccion__titulo">Las sílabas</h2>
+      <p class="seccion__ayuda">Elige una letra y escucha cómo suena junto a cada vocal.</p>
+
+      <div id="rejilla-familias" class="rejilla rejilla--familias espacio-abajo" role="group" aria-label="Familias de sílabas"></div>
+
+      <article class="tarjeta detalle">
+        <button id="silaba-anterior" class="boton boton--suave boton--flecha" type="button" aria-label="Sílaba anterior">⬅️</button>
+        <button id="silaba-repetir" class="detalle__contenido" type="button" title="Toca para escuchar otra vez">
+          <span id="silaba-grande" class="detalle__grande">ma</span>
+          <span id="silaba-suma" class="silaba__suma" aria-hidden="true">m + a</span>
+          <span id="silaba-emoji" class="detalle__emoji" aria-hidden="true">🖐️</span>
+          <span id="silaba-palabra" class="detalle__palabra">Mano</span>
+        </button>
+        <button id="silaba-siguiente" class="boton boton--suave boton--flecha" type="button" aria-label="Sílaba siguiente">➡️</button>
+      </article>
+
+      <div class="fila espacio-abajo">
+        <button id="boton-familia" class="boton boton--grande" type="button">🔊 Escuchar la familia</button>
+      </div>
+
+      <div id="rejilla-silabas" class="rejilla" role="group" aria-label="Sílabas de la familia"></div>
+    </section>
+
+    <!-- ===================== ESCRIBIR ===================== -->
+    <section id="seccion-escribir" class="seccion" role="tabpanel" aria-labelledby="pestana-escribir" hidden>
+      <h2 class="seccion__titulo">¡A escribir!</h2>
+      <p class="seccion__ayuda">Repasa la línea con el dedo o con el ratón y luego toca «¡Listo!».</p>
+
+      <div class="fila espacio-abajo" role="group" aria-label="Qué quieres escribir">
+        <button class="boton boton--suave boton--alternable escribir__modo" type="button" data-modo="letras" aria-pressed="true">🔤 Letras</button>
+        <button class="boton boton--suave boton--alternable escribir__modo" type="button" data-modo="numeros" aria-pressed="false">🔢 Números</button>
+        <button class="boton boton--suave boton--alternable escribir__modo" type="button" data-modo="silabas" aria-pressed="false">🧩 Sílabas</button>
+        <button class="boton boton--suave boton--alternable escribir__modo" type="button" data-modo="ambos" aria-pressed="false">🔤🔢 Letras y números</button>
+      </div>
+
+      <div id="escribir-tipo-letra" class="fila espacio-abajo" role="group" aria-label="Tipo de letra">
+        <button class="boton boton--suave boton--alternable escribir__tipo" type="button" data-tipo="mayuscula" aria-pressed="true">A Mayúscula</button>
+        <button class="boton boton--suave boton--alternable escribir__tipo" type="button" data-tipo="minuscula" aria-pressed="false">a Minúscula</button>
+      </div>
+
+      <p class="marcador"><span aria-hidden="true">⭐</span> Estrellas: <strong data-estrellas>0</strong></p>
+
+      <article class="tarjeta escribir">
+        <div class="escribir__cabecera">
+          <button id="escribir-anterior" class="boton boton--suave boton--flecha" type="button" aria-label="Anterior">⬅️</button>
+          <button id="escribir-escuchar" class="boton boton--suave escribir__nombre" type="button" title="Escuchar">
+            <span aria-hidden="true">🔊</span> <span id="escribir-texto">A</span>
+          </button>
+          <button id="escribir-siguiente" class="boton boton--suave boton--flecha" type="button" aria-label="Siguiente">➡️</button>
+        </div>
+        <div class="escribir__area">
+          <canvas id="lienzo-escribir" class="escribir__lienzo" role="img" aria-label="Espacio para escribir"></canvas>
+        </div>
+      </article>
+
+      <p id="escribir-mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+      <div class="fila">
+        <button id="escribir-borrar" class="boton boton--suave" type="button">🧽 Borrar</button>
+        <button id="escribir-revisar" class="boton boton--grande" type="button">✅ ¡Listo!</button>
+      </div>
+    </section>
+
+    <!-- ===================== JUEGO ===================== -->
+    <section id="seccion-juego" class="seccion" role="tabpanel" aria-labelledby="pestana-juego" hidden>
+      <h2 class="seccion__titulo">¡A jugar!</h2>
+
+      <div class="fila espacio-abajo" role="group" aria-label="Tipo de juego">
+        <button class="boton boton--suave boton--alternable juego__modo" type="button" data-modo="letras" aria-pressed="true">🔤 Letras</button>
+        <button class="boton boton--suave boton--alternable juego__modo" type="button" data-modo="silabas" aria-pressed="false">🧩 Sílabas</button>
+        <button class="boton boton--suave boton--alternable juego__modo" type="button" data-modo="numeros" aria-pressed="false">🔢 Números</button>
+      </div>
+
+      <p class="marcador"><span aria-hidden="true">⭐</span> Estrellas: <strong data-estrellas>0</strong></p>
+
+      <div class="tarjeta juego__pregunta">
+        <div id="juego-pista" class="juego__pista" aria-hidden="true"></div>
+        <p id="juego-texto" class="juego__texto"></p>
+        <button id="boton-repetir-pregunta" class="boton boton--suave" type="button">🔊 Escuchar otra vez</button>
+      </div>
+
+      <div id="juego-opciones" class="juego__opciones" role="group" aria-label="Respuestas"></div>
+
+      <form id="juego-formulario" class="tarjeta tarjeta--compacta fila juego__formulario" autocomplete="off">
+        <label class="limite__etiqueta" for="juego-respuesta">✍️ O escribe la respuesta:</label>
+        <input id="juego-respuesta" class="campo juego__campo" type="text" maxlength="20" autocapitalize="characters" spellcheck="false">
+        <button class="boton" type="submit">Comprobar</button>
+      </form>
+
+      <p id="juego-mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+      <div class="fila">
+        <button id="boton-saltar" class="boton boton--secundario" type="button">⏭️ Otra pregunta</button>
+        <button id="boton-reiniciar-estrellas" class="boton boton--suave" type="button">🔄 Reiniciar estrellas</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="pie barra">
+    <p class="pie__texto fila">
+      Página hecha por
+      <a class="pie__enlace" href="https://trigataro.github.io/PersonalProyects" target="_blank" rel="noopener noreferrer">
+        <svg class="pie__icono" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <span>Trigataro</span>
+      </a>
+    </p>
+  </footer>
+
+  <!-- ===================== DIÁLOGO: COMPARTIR ===================== -->
+  <dialog id="dialogo-compartir" class="dialogo" aria-labelledby="titulo-compartir">
+    <h2 id="titulo-compartir" class="dialogo__titulo">Compartir</h2>
+    <ul class="compartir__lista">
+      <li><a class="compartir__enlace" data-red="whatsapp" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a></li>
+      <li><a class="compartir__enlace" data-red="facebook" href="#" target="_blank" rel="noopener noreferrer">👍 Facebook</a></li>
+      <li><a class="compartir__enlace" data-red="x" href="#" target="_blank" rel="noopener noreferrer">✖️ X</a></li>
+      <li><a class="compartir__enlace" data-red="telegram" href="#" target="_blank" rel="noopener noreferrer">✈️ Telegram</a></li>
+      <li><a class="compartir__enlace" data-red="correo" href="#">✉️ Correo</a></li>
+      <li><button id="boton-copiar-enlace" class="compartir__enlace" type="button">🔗 Copiar enlace</button></li>
+    </ul>
+    <form method="dialog" class="dialogo__acciones">
+      <button class="boton" type="submit">Cerrar</button>
+    </form>
+  </dialog>
+
+  <!-- ===================== DIÁLOGO: ALMACENAMIENTO ===================== -->
+  <dialog id="dialogo-almacenamiento" class="dialogo" aria-labelledby="titulo-almacenamiento">
+    <h2 id="titulo-almacenamiento" class="dialogo__titulo">No se pueden guardar los datos</h2>
+    <p>Tu navegador no permite guardar datos en este sitio (localStorage). Si continúas, las estrellas y las opciones elegidas se perderán al cerrar la página. ¿Qué quieres hacer?</p>
+    <div class="dialogo__acciones">
+      <button id="boton-reintentar-guardado" class="boton boton--suave" type="button">🔄 Reintentar</button>
+      <button id="boton-continuar-sin-guardar" class="boton" type="button">Continuar sin guardar</button>
+    </div>
+  </dialog>
+
+  <!-- Aviso flotante (por ejemplo: «¡Enlace copiado!») -->
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

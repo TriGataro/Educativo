@@ -1,0 +1,920 @@
+/* ==========================================================================
+   Aprendo Letras y Números — styles/style.css
+   Índice:
+     1. Temas de colores (variables)
+     2. Medidas comunes (variables)
+     3. Base
+     4. Utilidades reutilizables (fila, tarjeta, barra, nota, mensaje…)
+     5. Botones y campos
+     6. Encabezado y pestañas
+     7. Secciones y tarjeta de detalle
+     8. Rejillas de fichas
+     9. Contador de objetos y «Contar hasta»
+    10. Escribir (lienzo para repasar)
+    11. Juego
+    12. Diálogos, compartir y avisos
+    13. Pie de página
+    14. Animaciones
+    15. Diseño responsive
+   ========================================================================== */
+
+/* ---------- 1. Temas de colores ---------- */
+:root,
+[data-tema="claro"] {
+  --color-fondo: #fff8e7;
+  --color-superficie: #ffffff;
+  --color-texto: #2b2d42;
+  --color-texto-suave: #555874;
+  --color-titulo: #d9480f;
+  --color-enlace: #b8400c;
+  --color-primario: #ff9f1c;
+  --color-secundario: #5bc0eb;
+  --color-acento: #8ac926;
+  --color-error: #e63946;
+  --color-borde: #ffd6a5;
+  --color-sombra: rgba(43, 45, 66, 0.18);
+  --color-texto-boton: #1d1e2c;
+  --color-foco: #3a86ff;
+  --color-texto-ficha: #1d1e2c;
+  --color-guia: #ffe3bf;
+  --color-trazo: #3a86ff;
+  --color-vocal: #1864ab;
+  --borde-ficha: 0 solid transparent;
+  --ficha-1: #ffadad;
+  --ficha-2: #ffd6a5;
+  --ficha-3: #fdffb6;
+  --ficha-4: #caffbf;
+  --ficha-5: #9bf6ff;
+  --ficha-6: #bdb2ff;
+}
+
+[data-tema="oscuro"] {
+  --color-fondo: #161827;
+  --color-superficie: #23263a;
+  --color-texto: #f2f2f7;
+  --color-texto-suave: #b8bad0;
+  --color-titulo: #ffb703;
+  --color-enlace: #ffc94d;
+  --color-primario: #ffb703;
+  --color-secundario: #48cae4;
+  --color-acento: #80b918;
+  --color-error: #ff6b6b;
+  --color-borde: #3a3e5c;
+  --color-sombra: rgba(0, 0, 0, 0.45);
+  --color-texto-boton: #161827;
+  --color-foco: #90e0ef;
+  --color-texto-ficha: #f2f2f7;
+  --color-guia: #3a3e5c;
+  --color-trazo: #ffb703;
+  --color-vocal: #48cae4;
+  --borde-ficha: 0 solid transparent;
+  --ficha-1: #7a2e3b;
+  --ficha-2: #7a4a1e;
+  --ficha-3: #6b6420;
+  --ficha-4: #2f6b3a;
+  --ficha-5: #1f5f6b;
+  --ficha-6: #4b3f8a;
+}
+
+[data-tema="pastel"] {
+  --color-fondo: #f7f1ff;
+  --color-superficie: #fffdfd;
+  --color-texto: #3d3552;
+  --color-texto-suave: #6b6383;
+  --color-titulo: #8a4fd6;
+  --color-enlace: #7b3fc4;
+  --color-primario: #f4a6cd;
+  --color-secundario: #a0d8ef;
+  --color-acento: #b9e4a0;
+  --color-error: #e5737f;
+  --color-borde: #e6d5ff;
+  --color-sombra: rgba(61, 53, 82, 0.15);
+  --color-texto-boton: #3d3552;
+  --color-foco: #9b5de5;
+  --color-texto-ficha: #3d3552;
+  --color-guia: #efe4ff;
+  --color-trazo: #9b5de5;
+  --color-vocal: #2b6cb0;
+  --borde-ficha: 0 solid transparent;
+  --ficha-1: #ffd6e8;
+  --ficha-2: #ffe5cc;
+  --ficha-3: #fff4c2;
+  --ficha-4: #d8f5d0;
+  --ficha-5: #cdeffd;
+  --ficha-6: #e3d9ff;
+}
+
+[data-tema="contraste"] {
+  --color-fondo: #000000;
+  --color-superficie: #000000;
+  --color-texto: #ffffff;
+  --color-texto-suave: #ffffff;
+  --color-titulo: #ffff00;
+  --color-enlace: #ffff00;
+  --color-primario: #ffff00;
+  --color-secundario: #00ffff;
+  --color-acento: #00ff00;
+  --color-error: #ff4d4d;
+  --color-borde: #ffffff;
+  --color-sombra: transparent;
+  --color-texto-boton: #000000;
+  --color-foco: #00ffff;
+  --color-texto-ficha: #ffff00;
+  --color-guia: #4d4d4d;
+  --color-trazo: #00ffff;
+  --color-vocal: #00ffff;
+  --borde-ficha: 3px solid #ffffff;
+  --ficha-1: #000000;
+  --ficha-2: #000000;
+  --ficha-3: #000000;
+  --ficha-4: #000000;
+  --ficha-5: #000000;
+  --ficha-6: #000000;
+}
+
+/* ---------- 2. Medidas comunes ---------- */
+:root {
+  --radio-tarjeta: 2rem;
+  --radio-ficha: 1.25rem;
+  --radio-pildora: 999px;
+  --borde-tarjeta: 4px solid var(--color-borde);
+  --sombra-tarjeta: 0 6px 18px var(--color-sombra);
+  --sombra-boton: 0 4px 0 var(--color-sombra);
+  --espacio-lateral: clamp(1rem, 4vw, 2rem);
+  --alto-tactil: 48px;
+  --texto-ayuda: clamp(1rem, 3vw, 1.2rem);
+  --texto-destacado: clamp(1.2rem, 4vw, 1.6rem);
+}
+
+/* ---------- 3. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Fredoka", "Comic Sans MS", system-ui, sans-serif;
+  line-height: 1.4;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Foco visible común para todos los elementos interactivos */
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 4px solid var(--color-foco);
+  outline-offset: 3px;
+}
+
+/* ---------- 4. Utilidades reutilizables ---------- */
+
+/* Fila centrada que se acomoda en varias líneas */
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.espacio-abajo {
+  margin-bottom: 1rem;
+}
+
+/* Tarjeta: superficie con borde y sombra (detalle, juego, escribir…) */
+.tarjeta {
+  margin: 0 auto 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--color-superficie);
+  border: var(--borde-tarjeta);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.tarjeta--compacta {
+  max-width: 640px;
+  padding: 0.75rem 1rem;
+  border-width: 3px;
+  border-radius: 1.5rem;
+  box-shadow: none;
+}
+
+/* Barra: encabezado y pie de página */
+.barra {
+  padding: 0.75rem var(--espacio-lateral);
+  background: var(--color-superficie);
+  box-shadow: 0 4px 12px var(--color-sombra);
+}
+
+.nota {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+}
+
+/* Mensajes de ánimo («¡Muy bien!», «¡Casi!») */
+.mensaje {
+  min-height: 2em;
+  margin: 1rem 0;
+  text-align: center;
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+  font-weight: 700;
+  color: var(--color-titulo);
+}
+
+/* Contador de estrellas */
+.marcador {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: var(--texto-destacado);
+  font-weight: 600;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enlace para saltar al contenido (accesibilidad con teclado) */
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-primario);
+  color: var(--color-texto-boton);
+  font-weight: 700;
+  z-index: 10;
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+.aviso-noscript {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+/* ---------- 5. Botones y campos ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--alto-tactil);
+  padding: 0.5rem 1.1rem;
+  border: 3px solid transparent;
+  border-radius: var(--radio-pildora);
+  background: var(--color-primario);
+  color: var(--color-texto-boton);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--sombra-boton);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+}
+
+.boton:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.boton--secundario {
+  background: var(--color-secundario);
+}
+
+.boton--suave {
+  background: var(--color-superficie);
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+/* Botón que queda marcado al elegirlo (modos, límites, tipo de letra) */
+.boton--alternable[aria-pressed="true"] {
+  background: var(--color-secundario);
+  border-color: var(--color-secundario);
+  color: var(--color-texto-boton);
+}
+
+.boton--icono {
+  width: var(--alto-tactil);
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.boton--flecha {
+  width: clamp(48px, 10vw, 64px);
+  height: clamp(48px, 10vw, 64px);
+  padding: 0;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+}
+
+.boton--grande {
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  padding: 0.75rem 1.75rem;
+}
+
+/* Campos: selector de tema, «Contar hasta» y respuesta escrita */
+.campo {
+  min-height: var(--alto-tactil);
+  padding: 0.4rem 0.9rem;
+  border: 3px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+select.campo {
+  cursor: pointer;
+}
+
+/* El selector de voz puede tener nombres largos */
+.campo--voz {
+  max-width: 14rem;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 6. Encabezado y pestañas ---------- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  border-bottom: 3px solid var(--color-borde);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marca__logo {
+  width: clamp(44px, 8vw, 64px);
+  height: auto;
+  border-radius: 50%;
+}
+
+.marca__titulo {
+  margin: 0;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: var(--color-titulo);
+}
+
+.pestanas {
+  padding: 1.25rem 1rem 0.5rem;
+}
+
+.pestana {
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+}
+
+.pestana[aria-selected="true"] {
+  background: var(--color-primario);
+  border-color: var(--color-primario);
+  color: var(--color-texto-boton);
+}
+
+/* ---------- 7. Secciones y tarjeta de detalle ---------- */
+.principal {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--espacio-lateral) 2rem;
+}
+
+.seccion {
+  animation: aparecer 0.35s ease;
+}
+
+.seccion__titulo {
+  margin: 0.5rem 0;
+  text-align: center;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  color: var(--color-titulo);
+}
+
+.seccion__ayuda {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: var(--texto-ayuda);
+  color: var(--color-texto-suave);
+}
+
+.detalle {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.detalle__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 1.5rem;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.detalle__grande {
+  font-size: clamp(4rem, 18vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-titulo);
+}
+
+.detalle__minuscula {
+  margin-left: 0.15em;
+  font-size: 0.7em;
+  opacity: 0.85;
+}
+
+.detalle__emoji {
+  font-size: clamp(3rem, 12vw, 6rem);
+  line-height: 1.1;
+}
+
+.detalle__palabra {
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  font-weight: 600;
+}
+
+.detalle__inicial {
+  color: var(--color-titulo);
+  font-weight: 700;
+}
+
+/* ---------- 8. Rejillas de fichas ---------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(64px, 16vw, 96px), 1fr));
+  gap: clamp(0.5rem, 2vw, 1rem);
+}
+
+.ficha {
+  aspect-ratio: 1;
+  border: var(--borde-ficha);
+  border-radius: var(--radio-ficha);
+  background: var(--ficha-1);
+  color: var(--color-texto-ficha);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--color-sombra);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ficha:nth-child(6n + 2) { background: var(--ficha-2); }
+.ficha:nth-child(6n + 3) { background: var(--ficha-3); }
+.ficha:nth-child(6n + 4) { background: var(--ficha-4); }
+.ficha:nth-child(6n + 5) { background: var(--ficha-5); }
+.ficha:nth-child(6n + 6) { background: var(--ficha-6); }
+
+.ficha:hover {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.ficha:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.ficha--activa {
+  outline: 5px solid var(--color-primario);
+  outline-offset: 3px;
+}
+
+/* ---------- 9. Contador de objetos y «Contar hasta» ---------- */
+.contador {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  max-width: 40rem;
+  font-size: clamp(1.8rem, 7vw, 3rem);
+}
+
+/* Cada grupo reúne 10 dibujos, así se cuenta de 10 en 10 */
+.contador__grupo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+/* Con más de 10 dibujos se hacen más pequeños y cada grupo ocupa una fila */
+.contador--muchos {
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(1.1rem, 4.5vw, 1.7rem);
+}
+
+.contador--muchos .contador__grupo {
+  padding: 0.15rem 0.5rem;
+  border: 2px dashed var(--color-borde);
+  border-radius: 1rem;
+}
+
+.contador__objeto {
+  display: inline-block;
+  transition: opacity 0.2s ease;
+}
+
+/* Mientras se cuenta, los dibujos aún no contados se ven apagados */
+.contador--contando .contador__objeto {
+  opacity: 0.55;
+}
+
+.contador--contando .contador__objeto--contado {
+  opacity: 1;
+  animation: rebote 0.4s ease;
+}
+
+.limite__etiqueta {
+  font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+  font-weight: 600;
+}
+
+.limite__campo {
+  width: 6rem;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 1rem;
+}
+
+.limite__rapido {
+  min-width: 56px;
+  padding: 0.4rem 0.8rem;
+}
+
+/* ---------- Sílabas ---------- */
+
+/* Consonante y vocal en colores distintos: «m» + «a» = «ma» */
+.silaba__consonante {
+  color: var(--color-titulo);
+}
+
+.silaba__vocal {
+  color: var(--color-vocal);
+}
+
+.silaba__suma {
+  font-size: var(--texto-destacado);
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  letter-spacing: 0.08em;
+}
+
+/* Fichas de las familias (M, P, S…): un poco más pequeñas */
+.rejilla--familias {
+  grid-template-columns: repeat(auto-fill, minmax(clamp(52px, 13vw, 76px), 1fr));
+}
+
+.rejilla--familias .ficha {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+
+/* ---------- 10. Escribir ---------- */
+.escribir {
+  max-width: 760px;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.escribir__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.escribir__nombre {
+  font-size: var(--texto-destacado);
+  font-weight: 700;
+}
+
+.escribir__area {
+  width: 100%;
+}
+
+/* touch-action: none evita que la página se desplace al dibujar con el dedo */
+.escribir__lienzo {
+  display: block;
+  width: 100%;
+  border: 3px dashed var(--color-borde);
+  border-radius: 1.5rem;
+  background: var(--color-fondo);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* ---------- 11. Juego ---------- */
+.juego__pregunta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.juego__pista {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.juego__emoji {
+  font-size: clamp(3rem, 14vw, 6rem);
+  line-height: 1.1;
+}
+
+.juego__palabra {
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.juego__hueco {
+  display: inline-block;
+  min-width: 1em;
+  border-bottom: 4px dashed var(--color-titulo);
+  color: var(--color-titulo);
+}
+
+.juego__texto {
+  margin: 0.25rem 0;
+  font-size: var(--texto-destacado);
+  font-weight: 600;
+}
+
+.juego__opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 1.25rem);
+  max-width: 520px;
+  margin: 0 auto 1.25rem;
+}
+
+.juego__opciones .ficha {
+  font-size: clamp(2.4rem, 10vw, 3.6rem);
+}
+
+.ficha.opcion--correcta {
+  background: var(--color-acento);
+  color: var(--color-texto-boton);
+  animation: celebrar 0.6s ease;
+}
+
+.ficha.opcion--incorrecta {
+  opacity: 0.4;
+  cursor: not-allowed;
+  animation: sacudir 0.4s ease;
+}
+
+.juego__formulario {
+  margin-bottom: 0;
+}
+
+.juego__campo {
+  width: 9rem;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-radius: 1rem;
+}
+
+/* ---------- 12. Diálogos, compartir y avisos ---------- */
+.dialogo {
+  width: min(92vw, 440px);
+  padding: 1.5rem;
+  border: var(--borde-tarjeta);
+  border-radius: 1.5rem;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.dialogo::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.dialogo__titulo {
+  margin-top: 0;
+  color: var(--color-titulo);
+}
+
+.dialogo__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.compartir__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compartir__enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: var(--alto-tactil);
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 1rem;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.compartir__enlace:hover {
+  border-color: var(--color-primario);
+}
+
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radio-pildora);
+  background: var(--color-texto);
+  color: var(--color-fondo);
+  font-weight: 600;
+  box-shadow: var(--sombra-tarjeta);
+  z-index: 20;
+  animation: aparecer 0.25s ease;
+}
+
+/* ---------- 13. Pie de página ---------- */
+.pie {
+  padding-block: 1.25rem;
+  text-align: center;
+  border-top: 3px solid var(--color-borde);
+}
+
+.pie__texto {
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.pie__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-enlace);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pie__enlace:hover {
+  text-decoration: underline;
+}
+
+.pie__icono {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* ---------- 14. Animaciones ---------- */
+
+/* Clase que el JavaScript agrega para hacer «saltar» un elemento */
+.animar-rebote {
+  animation: rebote 0.45s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rebote {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes celebrar {
+  0%   { transform: scale(1) rotate(0); }
+  30%  { transform: scale(1.2) rotate(-6deg); }
+  60%  { transform: scale(1.1) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-6px); }
+  80%      { transform: translateX(6px); }
+}
+
+/* Respeta a quienes prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 15. Diseño responsive ---------- */
+
+/* Celulares: el contenido de la tarjeta va arriba y las flechas debajo */
+@media (max-width: 520px) {
+  .encabezado {
+    justify-content: center;
+  }
+
+  .detalle {
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+  }
+
+  .detalle__contenido {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+/* Celulares muy pequeños: el botón de compartir solo muestra el icono */
+@media (max-width: 400px) {
+  .boton__texto {
+    display: none;
+  }
+}
+
+/* Pantallas amplias: las cuatro respuestas del juego en una fila */
+@media (min-width: 720px) {
+  .juego__opciones {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 760px;
+  }
+}
